@@ -1,0 +1,18 @@
+plugins {
+    id 'com.android.application'
+}
+android {
+    namespace 'ca.rainbowcheeks.designs'
+    compileSdk 35
+    defaultConfig {
+        applicationId 'ca.rainbowcheeks.live'
+        minSdk 23
+        targetSdk 34
+        versionCode 3
+        versionName '1.2'
+    }
+}
+
+dependencies {
+    implementation 'com.google.zxing:core:3.5.3'
+}
