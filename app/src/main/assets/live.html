@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rainbow Cheeks · Live requests</title>
+<style>
+:root { font-family: system-ui,sans-serif; background: #fff8f1; color: #32214f; }
+body { margin: 0 auto; max-width: 850px; padding: clamp(16px, 5vw, 40px); }
+h1 { font-size: clamp(28px, 6vw, 46px); margin: 0; }
+p { color: #635674; }
+table { width: 100%; table-layout: fixed; border-collapse: collapse; background: #fff; border-radius: 14px; overflow: hidden; }
+th,td { padding: 11px clamp(7px, 2vw, 16px); text-align: left; overflow-wrap: anywhere; }
+th { background: #eadfff; }
+td { border-top: 1px solid #eadfff; }
+</style>
+</head>
+<body>
+<h1>Live requests</h1>
+<p id="status" role="status">Connecting to the tablet…</p>
+<table aria-label="Rainbow Cheeks requests">
+  <thead><tr><th scope="col">Category</th><th scope="col">Name</th><th scope="col">Design</th></tr></thead>
+  <tbody id="rows"></tbody>
+</table>
+<script>
+'use strict';
+const token = location.hash.slice(1);
+const status = document.getElementById('status');
+const rows = document.getElementById('rows');
+async function refresh() {
+  const controller = new AbortController();
+  const timeout = setTimeout(() => controller.abort(), 4000);
+  try {
+    const response = await fetch('/requests', {
+      headers: { Authorization: 'Bearer ' + token }, cache: 'no-store', signal: controller.signal
+    });
+    if (response.status === 401) {
+      rows.replaceChildren();
+      status.textContent = 'This link has expired. Open the latest link from the tablet.';
+      return;
+    }
+    if (!response.ok) throw new Error();
+    const requests = await response.json();
+    const updated = document.createDocumentFragment();
+    for (const request of requests) {
+      const row = document.createElement('tr');
+      for (const field of ['category', 'name', 'design']) {
+        const cell = document.createElement('td');
+        cell.textContent = request[field];
+        row.append(cell);
+      }
+      updated.append(row);
+    }
+    rows.replaceChildren(updated);
+    status.textContent = requests.length ? 'Connected · ' + requests.length + ' saved' : 'Connected · Waiting for the first request';
+  } catch {
+    rows.replaceChildren();
+    status.textContent = 'Tablet unreachable. Reconnecting…';
+  } finally {
+    clearTimeout(timeout);
+  }
+  setTimeout(refresh, 1500);
+}
+if (/^[0-9a-f]{48}$/.test(token)) refresh();
+else status.textContent = 'Open the full private link shown in the tablet’s Admin screen.';
+</script>
+</body>
+</html>

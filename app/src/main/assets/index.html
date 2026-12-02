@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>Rainbow Cheeks</title>
+<link rel="stylesheet" href="style.css">
+<script defer src="app.js"></script>
+<script defer src="admin.js"></script>
+</head>
+<body>
+<header class="bar">
+  <button class="brand" id="home" type="button"><span class="mark" aria-hidden="true">🌈</span> Rainbow Cheeks</button>
+  <button class="pill" id="requests" type="button">Saved requests</button>
+</header>
+<main>
+  <section id="home-view">
+    <div class="intro"><h1>Pick your party design!</h1><p>What would you like today?</p></div>
+    <div class="categories" id="categories"></div>
+    <footer class="home-footer"><button class="back" id="open-admin" type="button">Admin</button></footer>
+  </section>
+  <section id="gallery-view" hidden>
+    <button class="back" type="button" data-back>← Home</button>
+    <div class="gallery-header">
+      <div><h1 id="category-title"></h1><p>Type your first name, then tap a picture to submit.</p></div>
+      <label for="guest-name">Your first name
+        <input id="guest-name" maxlength="40" autocomplete="off" placeholder="Enter your name">
+      </label>
+    </div>
+    <p id="name-error" class="error" role="alert" hidden></p>
+    <p id="gallery-empty" hidden>No designs are available in this category yet.</p>
+    <div class="designs" id="designs"></div>
+  </section>
+  <section id="success-view" hidden>
+    <div class="confirmation">
+      <div class="check" aria-hidden="true">✓</div>
+      <h1>Request saved!</h1>
+      <p id="receipt"></p>
+      <button class="primary" type="button" data-back>Next guest →</button>
+    </div>
+  </section>
+  <section id="requests-view" hidden>
+    <button class="back" type="button" data-back>← Back</button>
+    <div class="queue-header"><h1>Saved requests</h1><button class="pill" id="clear" type="button" hidden>Clear list</button></div>
+    <p id="empty" hidden>No requests yet.</p>
+    <p class="error" id="queue-error" role="alert" hidden></p>
+    <ol class="queue" id="queue"></ol>
+  </section>
+  <section id="login-view" hidden>
+    <button class="back" type="button" data-back>← Home</button>
+    <h1 id="login-title">Admin</h1>
+    <p id="login-help"></p>
+    <form id="login-form" class="admin-form">
+      <label>Admin PIN
+        <input id="pin" type="password" inputmode="numeric" autocomplete="off" maxlength="8" required>
+      </label>
+      <label id="confirm-label">Confirm PIN
+        <input id="confirm-pin" type="password" inputmode="numeric" autocomplete="off" maxlength="8">
+      </label>
+      <p class="error" id="login-error" role="alert" hidden></p>
+      <button class="primary" type="submit" id="unlock">Unlock</button>
+    </form>
+  </section>
+  <section id="admin-view" hidden>
+    <button class="back" type="button" data-back>← Exit admin</button>
+    <div class="queue-header">
+      <h1>Manage designs</h1>
+      <button class="primary admin-action" type="button" id="add-design">+ Add design</button>
+    </div>
+    <div class="live-panel">
+      <h2>Live requests</h2>
+      <p>Open the private link from another device on the same trusted Wi-Fi.</p>
+      <p id="live-error" class="error" role="alert" hidden></p>
+      <p id="live-status" role="status" hidden></p>
+      <img id="live-qr" alt="Scan to open live requests" hidden>
+      <input id="live-link" aria-label="Private viewer link" type="text" readonly hidden>
+      <div class="admin-buttons">
+        <button class="pill" type="button" id="start-live">Start live sharing</button>
+        <button class="pill" type="button" id="copy-live" hidden>Copy link</button>
+        <button class="pill danger" type="button" id="stop-live" hidden>Stop sharing</button>
+      </div>
+    </div>
+    <p id="admin-empty" hidden>No designs yet.</p>
+    <p class="error" id="admin-error" role="alert" hidden></p>
+    <ul id="admin-list" class="admin-list"></ul>
+  </section>
+  <section id="editor-view" hidden>
+    <button class="back" type="button" data-back>← Manage designs</button>
+    <h1 id="editor-title">Add design</h1>
+    <form id="editor-form" class="admin-form">
+      <label>Design name
+        <input id="design-name" maxlength="80" required>
+      </label>
+      <label>Category
+        <select id="design-category">
+          <option>Face painting</option>
+          <option>Balloons</option>
+        </select>
+      </label>
+      <img id="photo-preview" alt="Design photo preview" hidden>
+      <button class="pill" type="button" id="pick-photo">Choose photo</button>
+      <p class="error" id="editor-error" role="alert" hidden></p>
+      <button class="primary" id="save-design" type="submit">Save design</button>
+    </form>
+  </section>
+</main>
+</body>
+</html>
